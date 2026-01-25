@@ -10,10 +10,10 @@ from torch.cuda.amp import GradScaler
 from torch.amp import autocast
 from tqdm import tqdm
 import numpy as np
-from pathlib import Path
 
 from model import CaloriesCLIPWithContrastiveLoss
 from config import TrainingConfiguration
+
 
 def train_one_epoch(
     model: CaloriesCLIPWithContrastiveLoss,

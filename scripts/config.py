@@ -7,9 +7,6 @@ class TrainingConfiguration:
 
     # ==================== Параметры модели ====================
     CLIP_MODEL_NAME = "openai/clip-vit-base-patch32"
-    # Альтернативы:
-    # "openai/clip-vit-large-patch14"
-    # "openai/clip-vit-large-patch14-336"
 
     FREEZE_CLIP_ENCODER = False  # True для fine-tuning только голов регрессии
     HIDDEN_DIMENSION_SIZE = 512
@@ -19,9 +16,9 @@ class TrainingConfiguration:
     BATCH_SIZE = 16
     LEARNING_RATE = 1e-5
     WEIGHT_DECAY = 0.01
-    NUMBER_OF_EPOCHS = 100
+    NUMBER_OF_EPOCHS = 50
 
-    # Scheduler параметры
+    # Scheduler параметры - одно из ключевых решений - SCHEDULER_TYPE
     USE_LEARNING_RATE_SCHEDULER = True
     SCHEDULER_TYPE = "reduce_on_plateau"  # "cosine", "step", "cosine"
     SCHEDULER_PATIENCE = 3  # уменьшаем LR если нет улучшения 3 эпохи
@@ -117,8 +114,8 @@ class InferenceConfiguration:
     """Конфигурация для инференса модели."""
 
     CHECKPOINT_PATH = Path("./checkpoints/best_model.pth")
-    DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    BATCH_SIZE = 32
+    DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")  # HIP тоже называется CUDA в Torch
+    BATCH_SIZE = 32  # под мою видеокарту
 
     # Денормализация предсказаний
     USE_DENORMALIZATION = TrainingConfiguration.NORMALIZE_TARGETS

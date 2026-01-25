@@ -2,7 +2,6 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 from transformers import CLIPProcessor
-from typing import Dict, Tuple
 from tqdm import tqdm
 import numpy as np
 
@@ -340,32 +339,3 @@ def load_and_test_model(
     )
 
     return test_metrics
-
-
-# Пример использования:
-if __name__ == "__main__":
-    # Вариант 1: Тестирование уже загруженной модели
-    """
-    test_metrics = test_model(
-        model=trained_model,
-        test_dataloader=test_dataloader,
-        clip_processor=clip_processor,
-        device=config.DEVICE,
-        config=config,
-        verbose=True
-    )
-    """
-
-    # Вариант 2: Загрузка модели из checkpoint и тестирование
-    """
-    test_metrics = load_and_test_model(
-        checkpoint_path="checkpoints/best_model.pth",
-        test_dataloader=test_dataloader,
-        config=config
-    )
-
-    # Сохранение результатов тестирования
-    import json
-    with open("test_results.json", "w") as f:
-        json.dump(test_metrics, f, indent=2)
-    """

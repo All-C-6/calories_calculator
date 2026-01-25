@@ -1,7 +1,6 @@
 import torch
 import torch.nn as nn
-from transformers import CLIPModel, CLIPProcessor
-from typing import Dict, Tuple
+from transformers import CLIPModel
 
 
 class CaloriesCLIPModel(nn.Module):
@@ -10,7 +9,7 @@ class CaloriesCLIPModel(nn.Module):
 
     Использует предобученный CLIP для извлечения мультимодальных признаков
     из изображения и текстового описания ингредиентов, после чего
-    регрессионные головы предсказывают калорийность и массу.
+    регрессионные головы модели предсказывают калорийность и массу.
     """
 
     def __init__(
@@ -67,7 +66,7 @@ class CaloriesCLIPModel(nn.Module):
         pixel_values: torch.Tensor,
         input_ids: torch.Tensor,
         attention_mask: torch.Tensor,
-    ) -> Dict[str, torch.Tensor]:
+    ) -> dict[str, torch.Tensor]:
         """
         Прямой проход модели.
 
@@ -139,7 +138,7 @@ class CaloriesCLIPWithContrastiveLoss(nn.Module):
         pixel_values: torch.Tensor,
         input_ids: torch.Tensor,
         attention_mask: torch.Tensor,
-    ) -> Dict[str, torch.Tensor]:
+    ) -> dict[str, torch.Tensor]:
         """Прямой проход с возвратом всех необходимых выходов."""
         return self.base_calories_model(pixel_values, input_ids, attention_mask)
 
